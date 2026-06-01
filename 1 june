@@ -1,0 +1,24 @@
+# HackerRank Solution:- Find the Runner-Up Score!
+
+## 📝 Problem Description:-
+
+Given the participants' score sheet for your University Sports Day, you are required to find the runner-up score. You are given n scores. Store them in a list and find the score of the runner-up.
+
+### INPUT FORMAT:-
+
+The first line contains n. The second line contains an array A[] of n integers each separated by a space.
+
+SOLUTION CODE:-
+
+if __name__ == '__main__':
+    n = int(input())
+    arr = map(int, input().split())
+    
+    # Remove duplicates by converting to a set
+    unique_scores = set(arr)
+    
+    # Remove the absolute maximum score
+    unique_scores.remove(max(unique_scores))
+    
+    # The new maximum of the remaining elements is the runner-up score
+    print(max(unique_scores))
